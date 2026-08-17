@@ -1,0 +1,16 @@
+# Ignore large dataset files
+*.jsonl
+*.txt
+*.zip
+*.bin
+
+# Allow sample files
+!telugu_sample.jsonl
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore OS files
+.DS_Store
