@@ -30,7 +30,14 @@ telugu/
 ## Large Artifacts (Google Drive)
 
 The full `final_corpus.jsonl` (2.4 GB, 500M tokens) is too large for git.
-> **Google Drive Link**: *(upload and paste link here)*
+> **Google Drive Link for raw data**: 
+https://drive.google.com/drive/folders/1ltdcNememytjP4qDvByxtFGasXIzYcQH?usp=sharing
+> **Google Drive Link for processed data**: 
+https://drive.google.com/drive/folders/19D8KjJC9N1UfwQR481FKhb-kJH69raw-?usp=sharing
+
+
+
+
 
 ## Corpus Statistics
 

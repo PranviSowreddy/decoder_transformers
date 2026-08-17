@@ -163,11 +163,14 @@ Selection criterion: lowest UNK rate subject to the fertility being within the h
 
 ## 6. Large Artifact Links (Google Drive)
 
-> **Note**: The following large files are not committed to git. Upload them to Google Drive and paste shareable links below.
 
-| Artifact | Size | Drive Link |
+https://drive.google.com/drive/folders/1ltdcNememytjP4qDvByxtFGasXIzYcQH?usp=sharing
+
+| Artifact | Size | Drive Link | 
+
+
 |----------|------|------------|
-| `final_corpus.jsonl` (full 500M token corpus) | ~2.4 GB | *(add link)* |
-| `train.jsonl` | ~2.3 GB | *(add link)* |
-| `val.jsonl` | ~12 MB | *(add link)* |
-| `test.jsonl` | ~12 MB | *(add link)* |
+| `final_corpus.jsonl` (full 500M token corpus) | ~2.4 GB | 
+| `train.jsonl` | ~2.3 GB | 
+| `val.jsonl` | ~12 MB |
+| `test.jsonl` | ~12 MB |
