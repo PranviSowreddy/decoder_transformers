@@ -1,111 +1,80 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Q6gOCxoh)
+# Language Models and Agents - Phase 1
 
+This repository contains the Phase 1 implementation (Dataset Construction & Tokenization) for two target languages as part of the Language Models and Agents project.
 
-pip install trafilatura
+## Models
 
-sowreddypranavi@Sowreddys-MacBook-Air individual-project-PranviSowreddy % pip3 install requests beautifulsoup4 pandas
+- **Model H (Higher-Resource):** Telugu (తెలుగు) - Target: 500M tokens
+- **Model L (Lower-Resource):** Nepali (नेपाली) - Target: 500M tokens
 
-## Data Cleaning Pipeline
+---
 
-The collected Telugu dataset was processed and cleaned using a Python pipeline (`data_cleaning/clean_corpus.py`). The cleaning process performs the following steps:
+## Model H: Telugu (తెలుగు)
 
-1. **Language Filtering**: Removes any documents that are not identified as Telugu, utilizing FastText (`lid.176.bin`).
-2. **Rules & Heuristics**: Filters out documents based on:
-   - Length (removes documents that are too short < 5 words or unusually long).
-   - Symbol ratio (removes documents with too many non-alphanumeric characters).
-   - Repetition (removes documents with highly repetitive vocabulary).
-3. **Perplexity Scorer**: Evaluates the linguistic quality of the text using a KenLM Language Model (`m_telugu.model`), discarding "surprising" or garbled text with high perplexity.
-4. **Deduplication**: 
-   - **Exact Match**: Uses MD5 hashing to remove entirely identical documents.
-   - **Near-Duplicate/Sub-document**: Uses MinHash and Locality Sensitive Hashing (LSH) via `datasketch` to detect and remove documents with high Jaccard similarity (default 80% similarity threshold).
+### Overview
+Telugu was selected as the higher-resource language. A rigorous data pipeline was constructed to scrape manual data (news portals, literary sites) and combine it with verified online corpora (`ai4bharat/Sangraha`), strictly maintaining a 20% manual to 80% online ratio.
 
-### Running the Data Cleaning Script
+### Corpus Statistics
+- **Total Tokens:** 545,067,372 (Post-tokenization)
+- **Total Documents:** 1,889,214
+- **Sources:** Manual (20.00%), Online (80.00%)
 
-Ensure your raw corpus and models (`telugu_corpus.txt`, `lid.176.bin`, `m_telugu.model`) are placed inside the `data_cleaning` directory.
+### Tokenizer
+- **Type:** SentencePiece Unigram
+- **Vocabulary Size:** 10,000
+- **UNK Rate:** 0.1389%
 
+### Data Splits & Encoding
+The 500M+ token corpus was split (99% Train, 0.5% Validation, 0.5% Test) and encoded into `uint16` binary format (`train.bin`, `val.bin`, `test.bin`) for efficient GPU training.
+
+👉 **[Read the Full Phase 1 Telugu Report](model_h/phase1_report_telugu.md)**
+
+---
+
+## Model L: Nepali (नेपाली)
+
+### Overview
+Nepali was selected as the lower-resource language. We deployed a scalable pipeline to collect, clean, and tokenize all available high-quality Nepali text. 
+
+### Corpus Statistics
+- **Total Tokens:** 500,122,640
+- **Total Documents:** 3,360,891
+- **Overview:** We successfully hit the 500M token target by ingesting 100% of available manual text, exhausting the largest online corpus (`ai4bharat/Sangraha`), and bridging the remaining shortfall using `allenai/c4`.
+- **Sources:** Manual (17.70%), Online (82.30%)
+
+### Tokenizer
+- **Type:** SentencePiece Unigram
+- **Vocabulary Size:** 10,000
+- **UNK Rate:** 0.1784%
+
+### Data Splits & Encoding
+The dataset was split (99% Train, 0.5% Validation, 0.5% Test) and encoded into `uint16` binary format (`train.bin`, `val.bin`, `test.bin`).
+
+👉 **[Read the Full Phase 1 Nepali Report](model_l/phase1_report_nepali.md)**
+
+---
+
+## Project Structure
+
+- `model_h/`: Contains the complete Phase 1 pipeline and report for Telugu (Model H).
+- `model_l/`: Contains the complete Phase 1 pipeline and report for Nepali (Model L).
+
+Both `model_h/` and `model_l/` strictly adhere to the 7-folder rubric structure:
+1. `dataset_collection/`: Scraping scripts, OCR pipelines, and raw data text files.
+2. `dataset_preprocessing/`: Filtering, deduplication, and cleaning scripts.
+3. `dataset_statistics/`: Token/document counts and detailed grading reports.
+4. `vocabulary_files/`: Output `.vocab` arrays.
+5. `tokenizer_model/`: Output `.model` SentencePiece binaries.
+6. `tokenizer_training/`: Tokenizer ablation studies and training scripts.
+7. `data_splits/`: 99/0.5/0.5 split scripts and final encoded `uint16` binary `.bin` files.
+
+## Running the Pipelines
+
+### Environment Setup
 ```bash
-cd data_cleaning
-pip3 install -r requirements.txt
+pip3 install requests beautifulsoup4 pandas trafilatura datasketch fasttext
 pip3 install https://github.com/kpu/kenlm/archive/master.zip
-
-python3 clean_corpus.py \
-    --input telugu_corpus.txt \
-    --output telugu_corpus_cleaned.txt \
-    --fasttext_model lid.176.bin \
-    --kenlm_model m_telugu.model
+pip3 install -r <pipeline_dir>/requirements.txt
 ```
 
-
-
-================ FINAL CORPUS STATISTICS ================
-Size:
-- Total Tokens: 500,000,958
-- Total Documents: 1,686,981
-
-Sources:
-- Manual Tokens: 100,000,136 (from 888,865 docs)
-- Online Tokens: 400,000,822 (from 798,116 docs)
-
-Cleaning Steps (Deduplication):
-- Manual Exact Duplicates removed: 0
-- Manual Near Duplicates removed:  0
-- Online Exact Duplicates removed: 1
-- Online Near Duplicates removed:  876
-
-Manual Fraction:
-- 20.00% (Online: 80.00%)
-=========================================================
-
-## Tokenizer Training
-
-A custom SentencePiece (Unigram) tokenizer was trained from scratch exclusively on the Telugu corpus to ensure optimal subword boundaries and minimal unknown tokens.
-
-### 1. Optimal Vocabulary Size
-A grid search was performed over vocabulary sizes (16k, 32k, 48k, 64k) using a held-out test set of 10,000 documents. 
-- **Chosen Vocabulary Size**: 16000
-- **Selection Criteria**: This size achieved a robust balance between fertility and `<unk>` rate.
-
-### 2. Unknown-Token Statistics
-- **Total Test Tokens**: 2,925,619
-- **Unknown Tokens (`<unk>`)**: 3,657
-- **UNK Rate**: 0.12500%
-
-### 3. General Statistics
-- **Average Characters per Token**: 4.40
-
-### 4. Token-Frequency Statistics (Top 10)
-The most frequently occurring subwords in the held-out test set are:
-1. `.` (Freq: 118,269)
-2. `,` (Freq: 56,248)
-3. `▁` (Freq: 26,329)
-4. `ను` (Freq: 23,286)
-5. `లో` (Freq: 22,421)
-6. `ం` (Freq: 19,916)
-7. `▁ఈ` (Freq: 19,797)
-8. `లు` (Freq: 18,028)
-9. `కు` (Freq: 17,152)
-10. `ని` (Freq: 15,390)
-
-### 5. Tokenization Examples
-
-**Example 1:**
-- **Original**: సర్ ఫ్రెడెరిక్ విలియం హెర్చెల్ (నవంబర్ 15, 1738 - ఆగష్టు 25, 1822) (ఆంగ్లంః William Herschel) ఖగోళ శాస్త్రవేత్త. ఈయన ఆధునిక పరికరాలు లేని కాలంలోనే అంత...
-- **Tokenized**: ▁సర్ ▁ఫ్రె డె రిక్ ▁వి లియ ం ▁హెర్ చె ల్ ▁( నవ ంబర్ ▁15 , ▁17 38 ▁- ▁ఆగష్టు ▁25 , ▁18 22 ) ▁( ఆ ంగ్ లం ః ▁W ...
-
-**Example 2:**
-- **Original**: వానరరాక్షససభామధ్యంబునఁ బరుషంబు లాడిన నద్దేవి పాతివ్రత్యవిషయసం
-- **Tokenized**: ▁వానర రాక్షస సభ ా మధ్య ంబునఁ ▁బ రు ష ంబు ▁ల ాడిన ▁న ద్ దేవి ▁పాత ి వ్రత ్య విషయ సం
-
-**Example 3:**
-- **Original**: ఏసీసీ ప్రీమియర్ కప్ టోర్నీకి ముందు క్రికెట్ అసోసియేషన్ ఆఫ్ నేపాల్ సంచలన నిర్ణయం తీసుకుంది తమ జట్టు వన్డే కెప్టెన్గా రోహిత్ పౌడెల్ స్థానంలో స్టార్ స్పి...
-- **Tokenized**: ▁ఏ సీసీ ▁ప్రీమియర్ ▁కప్ ▁టోర్నీ కి ▁ముందు ▁క్రికెట్ ▁అసోసియేషన్ ▁ఆఫ్ ▁నేపాల్ ▁సంచలన ▁నిర్ణయం ▁తీసుకుంది ▁తమ ▁జట్టు ▁వన్డే ▁కెప్టెన్ గా ▁రోహిత్ ▁పౌ డె ల్ ▁స్థానంలో ▁స్టార్ ▁స్పిన్నర్ ▁ఢిల్లీ ▁క్యాపిటల్ స్ ▁మాజీ ...
-
-## Dataset Splits
-
-To prepare for Phase 2 Language Model pretraining, the `final_corpus.jsonl` dataset was randomly shuffled and split into three sets:
-
-- **Train Split (99%)**: 1,670,110 documents
-- **Validation Split (0.5%)**: 8,334 documents
-- **Test Split (0.5%)**: 8,537 documents
-
-All splits are saved as JSONL files within `1_dataset_collection/telugu_spider/`.
+*(See the individual reports for detailed instructions on running the cleaning, scraping, and tokenization scripts)*
