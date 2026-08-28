@@ -1,4 +1,11 @@
-# Language Models and Agents - Phase 1
+# Language Models and Agents - Phase 1 & Phase 2
+
+This repository contains the complete implementation (Dataset Construction, Tokenization, Pretraining, and Evaluation) for two target languages as part of the Language Models and Agents project.
+
+**Google Drive Links:**
+- [Model H (Telugu) Checkpoints](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgDecwD0Fj4hQ4f_dpXV191aAVloqYDEoiHYrHVpvTpe3ag?e=5duS52)
+- [Model L (Nepali) Checkpoints](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgB8fT_Xdhe8Q5bIPJCLicvoAaOFa41uM3bwZXI2fsw5vK4?e=VMZraC)
+- [Datasets and Corpora] - Add link here
 
 This repository contains the Phase 1 implementation (Dataset Construction & Tokenization) for two target languages as part of the Language Models and Agents project.
 
@@ -27,7 +34,8 @@ Telugu was selected as the higher-resource language. A rigorous data pipeline wa
 ### Data Splits & Encoding
 The 500M+ token corpus was split (99% Train, 0.5% Validation, 0.5% Test) and encoded into `uint16` binary format (`train.bin`, `val.bin`, `test.bin`) for efficient GPU training.
 
-👉 **[Read the Full Phase 1 Telugu Report](model_h/phase1_report_telugu.md)**
+👉 **[Read the Full Phase 1 Telugu Report](telugu/reports/phase1_report.md)**
+👉 **[Read the Full Phase 2 Telugu Report](telugu/reports/phase2_report.md)**
 
 ---
 
@@ -50,23 +58,26 @@ Nepali was selected as the lower-resource language. We deployed a scalable pipel
 ### Data Splits & Encoding
 The dataset was split (99% Train, 0.5% Validation, 0.5% Test) and encoded into `uint16` binary format (`train.bin`, `val.bin`, `test.bin`).
 
-👉 **[Read the Full Phase 1 Nepali Report](model_l/phase1_report_nepali.md)**
+👉 **[Read the Full Phase 1 Nepali Report](nepali/reports/phase1_report.md)**
+👉 **[Read the Full Phase 2 Nepali Report](nepali/reports/phase2_report.md)**
+
+👉 **[Read the Resource-Level Comparison (Deliverable 8)](nepali/reports/phase2_resource_comparison.md)**
 
 ---
 
 ## Project Structure
 
-- `model_h/`: Contains the complete Phase 1 pipeline and report for Telugu (Model H).
-- `model_l/`: Contains the complete Phase 1 pipeline and report for Nepali (Model L).
+- `telugu/`: Contains the complete Phase 1 and Phase 2 implementation for Telugu (Model H).
+- `nepali/`: Contains the complete Phase 1 and Phase 2 implementation for Nepali (Model L).
 
-Both `model_h/` and `model_l/` strictly adhere to the 7-folder rubric structure:
-1. `dataset_collection/`: Scraping scripts, OCR pipelines, and raw data text files.
-2. `dataset_preprocessing/`: Filtering, deduplication, and cleaning scripts.
-3. `dataset_statistics/`: Token/document counts and detailed grading reports.
-4. `vocabulary_files/`: Output `.vocab` arrays.
-5. `tokenizer_model/`: Output `.model` SentencePiece binaries.
-6. `tokenizer_training/`: Tokenizer ablation studies and training scripts.
-7. `data_splits/`: 99/0.5/0.5 split scripts and final encoded `uint16` binary `.bin` files.
+Both `telugu/` and `nepali/` strictly adhere to the self-contained rubric structure:
+- Phase 1 folders: `dataset_collection/`, `dataset_preprocessing/`, `dataset_statistics/`, `vocabulary_files/`, `tokenizer_model/`, `tokenizer_training/`, `data_splits/`
+- Phase 2 folders: 
+  - `model/` (Transformer architecture)
+  - `train/` (Training loops and logs)
+  - `eval/` (Evaluation metrics and attention analysis)
+  - `configs/` (Hyperparameter JSONs)
+  - `checkpoints/` (Pretrained weights)
 
 ## Running the Pipelines
 

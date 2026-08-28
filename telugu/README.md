@@ -1,6 +1,6 @@
-# Telugu Language Model (Model H) — Phase 1
+# Telugu Language Model (Model H) — Phase 1 & Phase 2
 
-This folder contains all the work for Phase 1 of our Large Language Model project. For our higher-resource language (Model H), we chose **Telugu**. Our main goals were to collect a high-quality dataset of over 500 million tokens, clean it, and train a custom tokenizer for it.
+This folder contains all the work for Phase 1 and Phase 2 of our Large Language Model project. For our higher-resource language (Model H), we chose **Telugu**. Our main goals were to collect a high-quality dataset, train a custom tokenizer, implement a Transformer architecture from scratch, and pretrain a 25M parameter language model.
 
 ---
 
@@ -66,3 +66,12 @@ If you want to run the dataset encoder yourself:
 cd tokenizer_training/
 python3 encode_dataset.py --data_dir ../data_splits --sp_model ../tokenizer_model/sp_10000.model
 ```
+
+---
+
+## Reports
+
+All detailed write-ups, metric evaluations, loss curves, and attention heatmaps can be found in the `reports/` directory:
+- **[Phase 1 Report: Dataset & Tokenization](reports/phase1_report.md)**
+- **[Phase 2 Report: Pretraining & Evaluation](reports/phase2_report.md)**
+- **[Phase 2: Resource-Level Comparison](reports/phase2_resource_comparison.md)**

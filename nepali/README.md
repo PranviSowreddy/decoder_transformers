@@ -1,6 +1,6 @@
-# Nepali Language Model (Model L) — Phase 1
+# Nepali Language Model (Model L) — Phase 1 & Phase 2
 
-This folder contains all the work for Phase 1 of our Large Language Model project. For our lower-resource language (Model L), we chose **Nepali**. Our main goals were to collect as close to 500 million tokens as possible given the resource constraints, clean the data, and train a custom tokenizer for it.
+This folder contains all the work for Phase 1 and Phase 2 of our Large Language Model project. For our lower-resource language (Model L), we chose **Nepali**. Our main goals were to collect a dataset, train a custom tokenizer, implement a Transformer architecture from scratch, and pretrain a 25M parameter language model.
 
 ---
 
@@ -15,6 +15,8 @@ Since the final binary arrays and trained tokenizer models are too large to keep
 - **Tokenizer Models & Vocab**:
   - [`sp_10000.model`](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQD7uhoidBG_QKyJLCBMwFdKAeQ00N89r26e5_jR9NJ0p3k?e=pkvaj8)
   - [`sp_10000.vocab`](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQCxqae9E6FsQYe0o54H-GRZAcBNnazpXMdzRFMJPIgeZ44?e=uDakOU)
+- **Model Checkpoints (Phase 2)**:
+  - [`checkpoints/`](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgB8fT_Xdhe8Q5bIPJCLicvoAaOFa41uM3bwZXI2fsw5vK4?e=VMZraC)
 
 ---
 
@@ -64,3 +66,12 @@ If you want to run the dataset encoder yourself:
 cd tokenizer_training/
 python3 encode_dataset.py --data_dir ../data_splits --sp_model ../tokenizer_model/sp_10000.model
 ```
+
+---
+
+## Reports
+
+All detailed write-ups, metric evaluations, loss curves, and attention heatmaps can be found in the `reports/` directory:
+- **[Phase 1 Report: Dataset & Tokenization](reports/phase1_report.md)**
+- **[Phase 2 Report: Pretraining & Evaluation](reports/phase2_report.md)**
+- **[Phase 2: Resource-Level Comparison](reports/phase2_resource_comparison.md)**

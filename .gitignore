@@ -4,6 +4,11 @@
 *.zip
 *.bin
 
+# Ignore model checkpoints and tokenizer files
+*.pt
+*.model
+*.vocab
+
 # Allow sample files
 !telugu_sample.jsonl
 
