@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--min_lr", type=float, default=6e-5)
     parser.add_argument("--weight_decay", type=float, default=1e-1)
     parser.add_argument("--grad_clip", type=float, default=1.0)
+    parser.add_argument("--resume", type=str, default=None, help="Path to a checkpoint (.pt) to resume training from")
     args = parser.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -101,13 +102,23 @@ def main():
     # Optimizer
     optimizer = optim.AdamW(model.parameters(), lr=args.learning_rate, betas=(0.9, 0.95), weight_decay=args.weight_decay)
 
-    # Compile the model if on pyotkrch 2.0+ and CUDA
+    iter_num = 0
+    best_val_loss = float('inf')
+
+    # Resume from checkpoint: restore model weights, optimizer state, and step count
+    if args.resume is not None:
+        print(f"Resuming from checkpoint: {args.resume}")
+        checkpoint = torch.load(args.resume, map_location=device)
+        model.load_state_dict(checkpoint['model'])
+        optimizer.load_state_dict(checkpoint['optimizer'])
+        iter_num = checkpoint['iter_num'] + 1
+        best_val_loss = checkpoint['best_val_loss']
+        print(f"Resumed at iter {iter_num}, best_val_loss {best_val_loss:.4f}")
+
+    # Compile the model if on pytorch 2.0+ and CUDA
     if device.type == 'cuda' and hasattr(torch, 'compile'):
         print("Compiling model...")
         model = torch.compile(model)
-
-    iter_num = 0
-    best_val_loss = float('inf')
 
     # save config
     with open(os.path.join(args.out_dir, 'config.json'), 'w') as f:

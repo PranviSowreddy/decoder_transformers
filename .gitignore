@@ -12,6 +12,12 @@
 # Allow sample files
 !telugu_sample.jsonl
 
+# Allow the final tokenizer model/vocab deliverables (small, committed directly)
+!telugu/tokenizer_model/*.model
+!telugu/vocabulary_files/*.vocab
+!nepali/tokenizer_model/*.model
+!nepali/vocabulary_files/*.vocab
+
 # Ignore Python cache
 __pycache__/
 *.pyc
