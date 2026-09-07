@@ -5,7 +5,7 @@ This repository contains the complete implementation (Dataset Construction, Toke
 **Google Drive Links:**
 - [Model H (Telugu) Checkpoints](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgDecwD0Fj4hQ4f_dpXV191aAVloqYDEoiHYrHVpvTpe3ag?e=5duS52)
 - [Model L (Nepali) Checkpoints](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgB8fT_Xdhe8Q5bIPJCLicvoAaOFa41uM3bwZXI2fsw5vK4?e=VMZraC)
-- [Datasets and Corpora] - Add link here
+- [Datasets and Corpora (root folder, all artifacts)](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgDxTZNTMWXZSpXy2WLPoTTiAcs8XLu_SHt149CgrGO0pIA?e=S4vhHQ)
 
 This repository contains the Phase 1 implementation (Dataset Construction & Tokenization) for two target languages as part of the Language Models and Agents project.
 
