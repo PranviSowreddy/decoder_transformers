@@ -125,15 +125,25 @@ We evaluated the model on its held-out test set.
 | **Test Loss** | 4.24 |
 | **Perplexity (PPL)** | 69.48 |
 | **Bits-Per-Byte (BPB)** | 0.546 |
-| **BLEU-4** | 1.74 |
-| **chrF** | 15.51 |
-| **ROUGE-L** | 0.00 |
-| **Distinct-1 (Temp 1.0)** | 0.830 |
-| **Distinct-2 (Temp 1.0)** | 0.984 |
-| **Repetition Rate** | 0.015 |
+| **Distinct-1 (Temp 1.0)** | 0.796 |
+| **Distinct-2 (Temp 1.0)** | 0.899 |
+| **Repetition Rate (Temp 1.0)** | 0.101 |
+
+**Reference-based metrics across decoding settings (`eval/evaluate.py`, 100 held-out
+32-token prefix/continuation pairs per setting):**
+
+| Decoding | BLEU-4 | chrF | ROUGE-L | Generation time (100 samples) |
+| :--- | :---: | :---: | :---: | :---: |
+| Greedy | 1.74 | 15.51 | 0.00 | 35.0s |
+| Temperature 0.5 | 1.79 | 16.51 | 0.00 | 59.1s |
+| Temperature 1.0 | 0.29 | 17.42 | 0.00 | 56.0s |
+| Temperature 1.5 | 0.04 | 18.01 | 0.00 | 56.0s |
+
+(Total: 206.0s / ~3.4 min for all four settings, measured on an Apple Silicon MPS device; timing on
+Kaggle's GPU differs and is reported separately for the bonus ablation run.)
 
 **Why Reference-Based Metrics are Uninformative for Open-Ended Generation:**
-The BLEU, chrF, and ROUGE-L scores are extremely low. This is entirely expected and highlights why these metrics are not informative for open-ended causal language modeling. These metrics rely on exact n-gram matching against a single reference continuation. In open-ended generation, there are practically infinite valid ways to continue a sentence. A model might generate a grammatically perfect and highly coherent sentence that simply diverges semantically from the specific reference text, scoring near 0 (as seen with ROUGE-L). chrF scores slightly higher (~15) only because it matches character n-grams, rewarding the model for generating words with correct morphological suffixes even if the specific words don't match.
+The BLEU, chrF, and ROUGE-L scores are extremely low at every temperature. This is entirely expected and highlights why these metrics are not informative for open-ended causal language modeling. These metrics rely on exact n-gram matching against a single reference continuation. In open-ended generation, there are practically infinite valid ways to continue a sentence. A model might generate a grammatically perfect and highly coherent sentence that simply diverges semantically from the specific reference text, scoring near 0 (as seen with ROUGE-L). chrF scores slightly higher (~15-18) only because it matches character n-grams, rewarding the model for generating words with correct morphological suffixes even if the specific words don't match. The temperature sweep adds one more piece of evidence for this: BLEU-4 collapses from 1.74 (greedy) to 0.04 (temperature 1.5) as sampling gets more random and diverges further from the single reference continuation word-for-word, while chrF actually *increases* slightly (15.51 → 18.01) — higher-temperature samples are still producing plausible Telugu morphology/character patterns (which chrF partially rewards) even as they stop matching the reference's exact words (which BLEU requires).
 
 ### 4.3 Attention Visualization & Analysis (Deliverable 7)
 

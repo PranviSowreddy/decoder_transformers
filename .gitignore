@@ -18,6 +18,26 @@
 !nepali/tokenizer_model/*.model
 !nepali/vocabulary_files/*.vocab
 
+# Allow small required text/log deliverables (training + finetuning logs, corpus stats)
+!telugu/train/logs.txt
+!nepali/train/logs.txt
+!telugu/reasoning/logs.txt
+!nepali/reasoning/logs.txt
+!nepali/reasoning/logs_baseline.txt
+!telugu/dataset_statistics/corpus_statistics.txt
+!nepali/dataset_statistics/corpus_statistics.txt
+!telugu/ablation_no_pos/logs.txt
+!telugu/ablation_no_pos/eval_results.txt
+
+# Local staging folder for uploading the bonus ablation as a Kaggle dataset (duplicates
+# tracked files elsewhere in the repo + the large train/val/test .bin corpus) - not a
+# repo deliverable itself.
+telugu/ablation_no_pos/bonus_telugu/
+
+# Allow the small synthetic reasoning datasets (required Phase 3 deliverable, not bulk pretraining corpora)
+!telugu/reasoning/data/*.jsonl
+!nepali/reasoning/data/*.jsonl
+
 # Ignore Python cache
 __pycache__/
 *.pyc
@@ -25,3 +45,6 @@ __pycache__/
 
 # Ignore OS files
 .DS_Store
+
+# Course-provided assignment spec (not a submission deliverable)
+LMA_Individual_Project_v1.pdf

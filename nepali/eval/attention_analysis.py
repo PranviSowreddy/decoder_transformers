@@ -7,6 +7,10 @@ import seaborn as sns
 import sentencepiece as spm
 from math import log
 
+# Use a font with Devanagari glyph coverage so heatmap tick labels (Nepali
+# tokens) render correctly instead of missing-glyph boxes.
+plt.rcParams['font.family'] = 'Devanagari Sangam MN'
+
 import sys; import os; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from configs.config import ModelConfig
 from model.model import TransformerLM
 

@@ -148,7 +148,11 @@ class TransformerLM(nn.Module):
         # Using learned absolute positional embeddings
         # Constraint: The model cannot handle sequences longer than max_seq_len (e.g., 1024)
         # because we don't have embeddings for positions > max_seq_len.
-        self.position_embedding = nn.Embedding(config.max_seq_len, config.d_model)
+        # use_pos_emb=False is the bonus ablation: no positional signal is injected at all,
+        # so self-attention is fully permutation-invariant (see report/ablation for what breaks).
+        self.use_pos_emb = getattr(config, 'use_pos_emb', True)
+        if self.use_pos_emb:
+            self.position_embedding = nn.Embedding(config.max_seq_len, config.d_model)
         self.emb_dropout = nn.Dropout(config.dropout)
         
         # Transformer blocks
@@ -198,16 +202,22 @@ class TransformerLM(nn.Module):
         """
         B, T = input_ids.size()
         assert T <= self.config.max_seq_len, f"Sequence length {T} exceeds maximum {self.config.max_seq_len}"
-        
-        # Create position IDs (0, 1, 2, ..., T-1)
-        device = input_ids.device
-        pos_ids = torch.arange(0, T, dtype=torch.long, device=device).unsqueeze(0)
-        
+
         # Embeddings
         tok_emb = self.token_embedding(input_ids)
-        pos_emb = self.position_embedding(pos_ids)
-        
-        x = self.emb_dropout(tok_emb + pos_emb)
+        if self.use_pos_emb:
+            # Create position IDs (0, 1, 2, ..., T-1)
+            device = input_ids.device
+            pos_ids = torch.arange(0, T, dtype=torch.long, device=device).unsqueeze(0)
+            pos_emb = self.position_embedding(pos_ids)
+            x = self.emb_dropout(tok_emb + pos_emb)
+        else:
+            # Ablation: no positional signal at all. Every position's input
+            # representation depends only on its token id, so self-attention
+            # (which is itself permutation-equivariant) has no way to tell
+            # positions apart -- the model can only use token identity/content,
+            # not order, to form its representations.
+            x = self.emb_dropout(tok_emb)
         
         # Pass through blocks
         all_attentions = []

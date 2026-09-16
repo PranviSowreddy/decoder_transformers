@@ -1,0 +1,72 @@
+{
+  "language": "telugu",
+  "train_names": [
+    "రాము",
+    "సీత",
+    "గీత",
+    "అర్జున్",
+    "కృష్ణ",
+    "లక్ష్మి",
+    "రవి",
+    "సురేష్",
+    "మధు",
+    "ప్రసాద్",
+    "అనిత",
+    "విజయ",
+    "రాజు",
+    "కుమార్",
+    "శ్రీను",
+    "పద్మ",
+    "వేణు",
+    "హరిత",
+    "చంద్ర",
+    "దీప",
+    "గోపాల్",
+    "నరేష్",
+    "సునీత",
+    "మోహన్"
+  ],
+  "test_names": [
+    "రేఖ",
+    "శివ",
+    "భావన",
+    "కిరణ్",
+    "సత్య",
+    "రామయ్య"
+  ],
+  "attributes": [
+    "age",
+    "height",
+    "weight",
+    "price"
+  ],
+  "counts": {
+    "train": 4000,
+    "val": 498,
+    "test": 500
+  },
+  "type_distribution": {
+    "train": {
+      "chain_max": 443,
+      "pair_who": 1346,
+      "chain_direct": 429,
+      "chain_min": 443,
+      "pair_relation": 1339
+    },
+    "val": {
+      "pair_relation": 179,
+      "pair_who": 152,
+      "chain_max": 50,
+      "chain_direct": 67,
+      "chain_min": 50
+    },
+    "test": {
+      "pair_who": 179,
+      "pair_relation": 164,
+      "chain_direct": 61,
+      "chain_max": 46,
+      "chain_min": 50
+    }
+  },
+  "leakage_control": "train/val use TRAIN_NAMES only; test uses a disjoint TEST_NAMES set never seen during finetuning."
+}

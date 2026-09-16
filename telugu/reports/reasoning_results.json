@@ -1,0 +1,48 @@
+{
+  "pretrained_accuracy": 0.0,
+  "finetuned_accuracy": 0.312,
+  "pretrained_by_type": {
+    "pair_who": {
+      "correct": 0,
+      "total": 179
+    },
+    "pair_relation": {
+      "correct": 0,
+      "total": 164
+    },
+    "chain_direct": {
+      "correct": 0,
+      "total": 61
+    },
+    "chain_max": {
+      "correct": 0,
+      "total": 46
+    },
+    "chain_min": {
+      "correct": 0,
+      "total": 50
+    }
+  },
+  "finetuned_by_type": {
+    "pair_who": {
+      "correct": 0,
+      "total": 179
+    },
+    "pair_relation": {
+      "correct": 122,
+      "total": 164
+    },
+    "chain_direct": {
+      "correct": 0,
+      "total": 61
+    },
+    "chain_max": {
+      "correct": 0,
+      "total": 46
+    },
+    "chain_min": {
+      "correct": 34,
+      "total": 50
+    }
+  }
+}

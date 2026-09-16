@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import argparse
 import torch
 import numpy as np
@@ -112,51 +113,64 @@ def generate_samples(model, sp_model, device, prompts, max_new_tokens=50, temper
             
     return samples
 
-def compute_generation_metrics(model, data, sp_model, device, num_samples=100, prefix_len=32, gen_len=32):
+def compute_generation_metrics(model, data, sp_model, device, num_samples=100, prefix_len=32, gen_len=32, temperature=0.0):
+    """
+    Generate continuations for `num_samples` held-out prefixes at the given decoding
+    temperature (0.0 = greedy) and score them against the true continuations with
+    BLEU-4, chrF, and ROUGE-L. Returns (bleu, chrf, rouge_l, elapsed_seconds) so callers
+    can compare both quality and cost across temperatures.
+    """
     if sacrebleu is None or rouge_scorer is None:
         print("sacrebleu or rouge_score not available, skipping generation metrics.")
-        return 0.0, 0.0, 0.0
-        
+        return 0.0, 0.0, 0.0, 0.0
+
     model.eval()
     refs = []
     gens = []
-    
+
     # Take contiguous chunks from test data
     chunk_size = prefix_len + gen_len
     total_needed = num_samples * chunk_size
     if len(data) < total_needed:
         num_samples = len(data) // chunk_size
         total_needed = num_samples * chunk_size
-        
+
     tokens = data[:total_needed].tolist()
-    
-    print(f"\nComputing BLEU/chrF/ROUGE-L on {num_samples} samples...")
+
+    decoding = "greedy" if temperature == 0.0 else f"temperature={temperature}"
+    print(f"\nComputing BLEU/chrF/ROUGE-L on {num_samples} samples ({decoding})...")
+    t0 = time.time()
     for i in range(num_samples):
         chunk = tokens[i*chunk_size : (i+1)*chunk_size]
         prefix_tokens = chunk[:prefix_len]
         ref_tokens = chunk[prefix_len:]
-        
+
         ref_text = sp_model.decode(ref_tokens)
         refs.append(ref_text)
-        
+
         x = torch.tensor([prefix_tokens], dtype=torch.long).to(device)
-        y = model.generate(x, gen_len, temperature=0.0)
-        
+        y = model.generate(x, gen_len, temperature=temperature)
+
         # Only compare the generated continuation
         gen_tokens = y[0][prefix_len:].tolist()
         gen_text = sp_model.decode(gen_tokens)
         gens.append(gen_text)
-        
+    generation_time = time.time() - t0
+
     # BLEU and chrF using sacrebleu
     bleu = sacrebleu.corpus_bleu(gens, [refs])
     chrf = sacrebleu.corpus_chrf(gens, [refs])
-    
+
     # ROUGE-L using rouge_score
     scorer = rouge_scorer.RougeScorer(['rougeL'], use_stemmer=False)
     rouge_l_scores = [scorer.score(r, g)['rougeL'].fmeasure for r, g in zip(refs, gens)]
     avg_rouge_l = np.mean(rouge_l_scores) * 100 # scale to 0-100 like BLEU/chrF
-    
-    return bleu.score, chrf.score, avg_rouge_l
+    elapsed = time.time() - t0
+
+    print(f"  BLEU-4: {bleu.score:.2f} | chrF: {chrf.score:.2f} | ROUGE-L: {avg_rouge_l:.2f} "
+          f"(generation: {generation_time:.1f}s, scoring: {elapsed - generation_time:.1f}s, total: {elapsed:.1f}s)")
+
+    return bleu.score, chrf.score, avg_rouge_l, elapsed
 
 def main():
     parser = argparse.ArgumentParser()
@@ -210,12 +224,22 @@ def main():
         dist_1, dist_2, rep = compute_diversity_metrics(texts)
         print(f"Temp {temp}: Distinct-1: {dist_1:.4f} | Distinct-2: {dist_2:.4f} | Repetition Rate: {rep:.4f}")
 
-    # 3. Reference-based Metrics
-    bleu, chrf, rouge_l = compute_generation_metrics(model, test_data, sp, device)
-    print(f"\n--- Reference-Based Metrics (Greedy Decoding) ---")
-    print(f"BLEU-4:  {bleu:.2f}")
-    print(f"chrF:    {chrf:.2f}")
-    print(f"ROUGE-L: {rouge_l:.2f}")
+    # 3. Reference-based Metrics: greedy decoding AND temperatures 0.5, 1.0, 1.5,
+    # as required (a single greedy-only number does not show how quality trades off
+    # against the more diverse/creative sampling settings used in generate_samples above).
+    print(f"\n--- Reference-Based Metrics (greedy + temperatures 0.5, 1.0, 1.5) ---")
+    decoding_settings = [("greedy", 0.0), ("temp=0.5", 0.5), ("temp=1.0", 1.0), ("temp=1.5", 1.5)]
+    results = {}
+    total_t0 = time.time()
+    for label, temp in decoding_settings:
+        bleu, chrf, rouge_l, elapsed = compute_generation_metrics(model, test_data, sp, device, temperature=temp)
+        results[label] = {"bleu": bleu, "chrf": chrf, "rouge_l": rouge_l, "time_sec": elapsed}
+    total_elapsed = time.time() - total_t0
+
+    print(f"\n{'Decoding':<10} {'BLEU-4':>8} {'chrF':>8} {'ROUGE-L':>8} {'Time (s)':>10}")
+    for label, m in results.items():
+        print(f"{label:<10} {m['bleu']:>8.2f} {m['chrf']:>8.2f} {m['rouge_l']:>8.2f} {m['time_sec']:>10.1f}")
+    print(f"\nTotal time for reference-based metrics across all 4 decoding settings: {total_elapsed:.1f}s")
 
 if __name__ == '__main__':
     main()

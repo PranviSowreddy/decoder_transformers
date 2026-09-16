@@ -1,0 +1,422 @@
+7.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s	3	0.00s - to python to disable frozen modules.
+7.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.1s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.1s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.1s	7	0.00s - to python to disable frozen modules.
+8.1s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.3s	9	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/attention_analysis.py
+10.3s	10	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/train.py
+10.3s	11	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/train.bin
+10.3s	12	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/evaluate.py
+10.3s	13	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/test_model.py
+10.3s	14	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/model.py
+10.3s	15	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/config.py
+10.3s	16	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/val.bin
+10.3s	17	/kaggle/input/datasets/pranavisowreddy/model-h-telugu/config_h.json
+16.3s	18	Using device: cuda
+16.3s	19	Train data size: 539,558,888 tokens
+16.3s	20	Val data size: 2,694,657 tokens
+17.1s	21	Model parameters: 24.55M
+22.6s	22	Compiling model...
+25.9s	23	Starting training...
+33.7s	24	W0827 07:21:00.806000 48 torch/_inductor/utils.py:1679] [0/0] Not enough SMs to use max_autotune_gemm mode
+118.1s	25	step 0: train loss 9.3112, val loss 9.3118, lr 0.0000e+00
+118.1s	26	saving checkpoint to /kaggle/working/checkpoint_h
+262.6s	27	step 100: loss 8.5561, time 1200.65ms/step
+382.1s	28	step 200: loss 8.0259, time 1194.84ms/step
+501.9s	29	step 300: loss 7.8815, time 1198.01ms/step
+621.3s	30	step 400: loss 7.4984, time 1194.50ms/step
+741.3s	31	step 500: loss 7.3015, time 1199.39ms/step
+861.6s	32	step 600: loss 7.0169, time 1203.64ms/step
+982.4s	33	step 700: loss 6.8151, time 1207.43ms/step
+1103.5s	34	step 800: loss 6.5869, time 1210.24ms/step
+1224.4s	35	step 900: loss 6.5833, time 1209.15ms/step
+1424.5s	36	step 1000: train loss 6.3446, val loss 6.3510, lr 3.0000e-04
+1424.5s	37	saving checkpoint to /kaggle/working/checkpoint_h
+1426.3s	38	step 1000: loss 6.3746, time 2019.32ms/step
+1547.2s	39	step 1100: loss 6.3802, time 1208.73ms/step
+1667.6s	40	step 1200: loss 6.1816, time 1204.38ms/step
+1787.5s	41	step 1300: loss 6.1254, time 1199.52ms/step
+1907.9s	42	step 1400: loss 6.1199, time 1203.12ms/step
+2028.4s	43	step 1500: loss 6.0439, time 1205.11ms/step
+2148.5s	44	step 1600: loss 5.9606, time 1201.52ms/step
+2268.1s	45	step 1700: loss 5.8886, time 1195.47ms/step
+2387.6s	46	step 1800: loss 5.7748, time 1195.65ms/step
+2507.9s	47	step 1900: loss 5.7702, time 1202.05ms/step
+2708.4s	48	step 2000: train loss 5.7154, val loss 5.7283, lr 6.0000e-04
+2708.4s	49	saving checkpoint to /kaggle/working/checkpoint_h
+2710.2s	50	step 2000: loss 5.7512, time 2023.62ms/step
+2830.7s	51	step 2100: loss 5.7542, time 1205.24ms/step
+2950.5s	52	step 2200: loss 5.6708, time 1197.92ms/step
+3071.4s	53	step 2300: loss 5.6954, time 1208.68ms/step
+3192.4s	54	step 2400: loss 5.5941, time 1209.79ms/step
+3313.2s	55	step 2500: loss 5.5116, time 1208.63ms/step
+3433.4s	56	step 2600: loss 5.5687, time 1201.14ms/step
+3553.5s	57	step 2700: loss 5.4660, time 1201.13ms/step
+3673.9s	58	step 2800: loss 5.3283, time 1205.04ms/step
+3794.7s	59	step 2900: loss 5.4508, time 1207.74ms/step
+3994.6s	60	step 3000: train loss 5.3016, val loss 5.3309, lr 5.9986e-04
+3994.6s	61	saving checkpoint to /kaggle/working/checkpoint_h
+3996.3s	62	step 3000: loss 5.4052, time 2016.81ms/step
+4116.9s	63	step 3100: loss 5.4358, time 1205.20ms/step
+4237.5s	64	step 3200: loss 5.3972, time 1205.43ms/step
+4357.6s	65	step 3300: loss 5.3630, time 1201.35ms/step
+4477.4s	66	step 3400: loss 5.3835, time 1198.11ms/step
+4598.2s	67	step 3500: loss 5.2827, time 1207.71ms/step
+4718.7s	68	step 3600: loss 5.1472, time 1204.83ms/step
+4838.7s	69	step 3700: loss 5.2116, time 1200.52ms/step
+4958.5s	70	step 3800: loss 5.1166, time 1197.64ms/step
+5078.7s	71	step 3900: loss 5.1197, time 1201.92ms/step
+5278.9s	72	step 4000: train loss 4.9748, val loss 5.0002, lr 5.9945e-04
+5279.0s	73	saving checkpoint to /kaggle/working/checkpoint_h
+5280.8s	74	step 4000: loss 5.1192, time 2021.03ms/step
+5401.9s	75	step 4100: loss 5.1252, time 1211.23ms/step
+5521.9s	76	step 4200: loss 4.9082, time 1200.49ms/step
+5642.2s	77	step 4300: loss 5.1093, time 1202.67ms/step
+5763.1s	78	step 4400: loss 5.0066, time 1208.32ms/step
+5882.9s	79	step 4500: loss 5.0382, time 1198.55ms/step
+6003.2s	80	step 4600: loss 4.9319, time 1202.89ms/step
+6124.0s	81	step 4700: loss 4.9498, time 1208.22ms/step
+6244.5s	82	step 4800: loss 4.6760, time 1205.25ms/step
+6365.0s	83	step 4900: loss 5.0468, time 1204.55ms/step
+6565.7s	84	step 5000: train loss 4.8081, val loss 4.8422, lr 5.9875e-04
+6565.7s	85	saving checkpoint to /kaggle/working/checkpoint_h
+6567.5s	86	step 5000: loss 4.8806, time 2025.34ms/step
+6688.4s	87	step 5100: loss 4.9753, time 1208.07ms/step
+6809.6s	88	step 5200: loss 4.7311, time 1212.07ms/step
+6929.8s	89	step 5300: loss 4.9789, time 1202.98ms/step
+7049.8s	90	step 5400: loss 4.8990, time 1199.18ms/step
+7170.9s	91	step 5500: loss 4.7689, time 1211.33ms/step
+7291.3s	92	step 5600: loss 4.7906, time 1203.70ms/step
+7411.5s	93	step 5700: loss 4.8000, time 1202.78ms/step
+7532.4s	94	step 5800: loss 4.9313, time 1208.69ms/step
+7653.7s	95	step 5900: loss 4.7189, time 1212.55ms/step
+7855.4s	96	step 6000: train loss 4.6906, val loss 4.7166, lr 5.9778e-04
+7855.4s	97	saving checkpoint to /kaggle/working/checkpoint_h
+7857.2s	98	step 6000: loss 4.9095, time 2035.55ms/step
+7978.7s	99	step 6100: loss 4.8709, time 1214.73ms/step
+8099.2s	100	step 6200: loss 4.8140, time 1205.24ms/step
+8219.7s	101	step 6300: loss 4.7680, time 1204.90ms/step
+8340.2s	102	step 6400: loss 4.9570, time 1204.41ms/step
+8459.8s	103	step 6500: loss 4.7547, time 1196.51ms/step
+8580.0s	104	step 6600: loss 4.7535, time 1202.25ms/step
+8700.7s	105	step 6700: loss 4.7065, time 1207.10ms/step
+8820.5s	106	step 6800: loss 4.6726, time 1197.99ms/step
+8940.6s	107	step 6900: loss 4.7306, time 1200.77ms/step
+9141.7s	108	step 7000: train loss 4.5976, val loss 4.6531, lr 5.9654e-04
+9141.7s	109	saving checkpoint to /kaggle/working/checkpoint_h
+9143.4s	110	step 7000: loss 4.7340, time 2028.74ms/step
+9264.1s	111	step 7100: loss 4.7058, time 1205.81ms/step
+9384.9s	112	step 7200: loss 4.6684, time 1208.60ms/step
+9505.2s	113	step 7300: loss 4.7188, time 1203.15ms/step
+9624.9s	114	step 7400: loss 4.6961, time 1196.43ms/step
+9744.9s	115	step 7500: loss 4.7887, time 1200.37ms/step
+9864.9s	116	step 7600: loss 4.6400, time 1199.74ms/step
+9984.6s	117	step 7700: loss 4.7086, time 1196.96ms/step
+10104.2s	118	step 7800: loss 4.6817, time 1196.56ms/step
+10224.9s	119	step 7900: loss 4.7586, time 1206.16ms/step
+10425.7s	120	step 8000: train loss 4.5689, val loss 4.5839, lr 5.9502e-04
+10425.7s	121	saving checkpoint to /kaggle/working/checkpoint_h
+10427.5s	122	step 8000: loss 4.9292, time 2026.74ms/step
+10548.4s	123	step 8100: loss 4.6775, time 1208.88ms/step
+10668.5s	124	step 8200: loss 4.6594, time 1200.20ms/step
+10789.1s	125	step 8300: loss 4.7063, time 1205.75ms/step
+10909.8s	126	step 8400: loss 4.7348, time 1207.17ms/step
+11030.0s	127	step 8500: loss 4.6102, time 1202.23ms/step
+11150.1s	128	step 8600: loss 4.8129, time 1201.49ms/step
+11270.6s	129	step 8700: loss 4.6885, time 1204.80ms/step
+11391.3s	130	step 8800: loss 4.5378, time 1207.00ms/step
+11510.8s	131	step 8900: loss 4.6510, time 1195.64ms/step
+11710.7s	132	step 9000: train loss 4.5098, val loss 4.5430, lr 5.9323e-04
+11710.7s	133	saving checkpoint to /kaggle/working/checkpoint_h
+11712.4s	134	step 9000: loss 4.5395, time 2015.96ms/step
+11832.7s	135	step 9100: loss 4.6317, time 1202.62ms/step
+11953.7s	136	step 9200: loss 4.5890, time 1209.46ms/step
+12074.0s	137	step 9300: loss 4.8812, time 1203.94ms/step
+12193.5s	138	step 9400: loss 4.7531, time 1195.17ms/step
+12313.6s	139	step 9500: loss 4.7021, time 1200.51ms/step
+12433.4s	140	step 9600: loss 4.5735, time 1197.12ms/step
+12554.3s	141	step 9700: loss 4.6536, time 1209.71ms/step
+12675.0s	142	step 9800: loss 4.7702, time 1207.34ms/step
+12795.9s	143	step 9900: loss 4.6418, time 1208.79ms/step
+12996.6s	144	step 10000: train loss 4.4779, val loss 4.5279, lr 5.9117e-04
+12996.6s	145	saving checkpoint to /kaggle/working/checkpoint_h
+12998.7s	146	step 10000: loss 4.8651, time 2027.82ms/step
+13119.9s	147	step 10100: loss 4.5296, time 1211.53ms/step
+13240.6s	148	step 10200: loss 4.6576, time 1207.90ms/step
+13361.6s	149	step 10300: loss 4.6494, time 1208.88ms/step
+13481.8s	150	step 10400: loss 4.5738, time 1202.84ms/step
+13602.2s	151	step 10500: loss 4.6660, time 1203.67ms/step
+13722.6s	152	step 10600: loss 4.5458, time 1204.44ms/step
+13843.3s	153	step 10700: loss 4.6098, time 1207.06ms/step
+13963.8s	154	step 10800: loss 4.6427, time 1204.88ms/step
+14083.6s	155	step 10900: loss 4.5157, time 1197.60ms/step
+14285.2s	156	step 11000: train loss 4.4461, val loss 4.4962, lr 5.8884e-04
+14285.2s	157	saving checkpoint to /kaggle/working/checkpoint_h
+14287.0s	158	step 11000: loss 4.4625, time 2034.74ms/step
+14407.9s	159	step 11100: loss 4.5184, time 1208.07ms/step
+14528.7s	160	step 11200: loss 4.5319, time 1207.98ms/step
+14648.7s	161	step 11300: loss 4.7205, time 1201.25ms/step
+14769.5s	162	step 11400: loss 4.6906, time 1206.96ms/step
+14891.0s	163	step 11500: loss 4.4518, time 1214.90ms/step
+15011.3s	164	step 11600: loss 4.8339, time 1202.54ms/step
+15132.3s	165	step 11700: loss 4.3787, time 1210.35ms/step
+15252.9s	166	step 11800: loss 4.5327, time 1206.90ms/step
+15373.6s	167	step 11900: loss 4.4537, time 1206.65ms/step
+15574.2s	168	step 12000: train loss 4.4127, val loss 4.4511, lr 5.8625e-04
+15574.2s	169	saving checkpoint to /kaggle/working/checkpoint_h
+15576.0s	170	step 12000: loss 4.5683, time 2024.11ms/step
+15696.5s	171	step 12100: loss 4.6154, time 1205.32ms/step
+15816.8s	172	step 12200: loss 4.5741, time 1202.66ms/step
+15937.1s	173	step 12300: loss 4.4589, time 1202.46ms/step
+16057.1s	174	step 12400: loss 4.4301, time 1199.79ms/step
+16177.8s	175	step 12500: loss 4.6287, time 1206.93ms/step
+16298.2s	176	step 12600: loss 4.5784, time 1204.85ms/step
+16418.3s	177	step 12700: loss 4.5901, time 1201.11ms/step
+16538.2s	178	step 12800: loss 4.6283, time 1197.92ms/step
+16658.2s	179	step 12900: loss 4.4945, time 1200.14ms/step
+16859.6s	180	step 13000: train loss 4.3895, val loss 4.4492, lr 5.8339e-04
+16859.6s	181	saving checkpoint to /kaggle/working/checkpoint_h
+16861.4s	182	step 13000: loss 4.5868, time 2032.86ms/step
+16981.7s	183	step 13100: loss 4.6628, time 1202.82ms/step
+17102.1s	184	step 13200: loss 4.4853, time 1203.97ms/step
+17222.5s	185	step 13300: loss 4.4184, time 1204.20ms/step
+17343.5s	186	step 13400: loss 4.5028, time 1209.63ms/step
+17464.2s	187	step 13500: loss 4.3806, time 1206.41ms/step
+17584.3s	188	step 13600: loss 4.5250, time 1201.37ms/step
+17704.7s	189	step 13700: loss 4.4823, time 1204.59ms/step
+17824.9s	190	step 13800: loss 4.5484, time 1202.40ms/step
+17945.4s	191	step 13900: loss 4.5575, time 1204.26ms/step
+18147.0s	192	step 14000: train loss 4.3705, val loss 4.4029, lr 5.8027e-04
+18147.0s	193	saving checkpoint to /kaggle/working/checkpoint_h
+18148.8s	194	step 14000: loss 4.4860, time 2034.77ms/step
+18269.2s	195	step 14100: loss 4.5293, time 1203.80ms/step
+18389.1s	196	step 14200: loss 4.4270, time 1198.56ms/step
+18509.4s	197	step 14300: loss 4.4931, time 1202.59ms/step
+18629.8s	198	step 14400: loss 4.3934, time 1204.93ms/step
+18750.0s	199	step 14500: loss 4.4962, time 1201.22ms/step
+18870.2s	200	step 14600: loss 4.4377, time 1202.51ms/step
+18990.6s	201	step 14700: loss 4.4686, time 1203.75ms/step
+19110.6s	202	step 14800: loss 4.6566, time 1199.59ms/step
+19231.5s	203	step 14900: loss 4.4453, time 1209.54ms/step
+19432.8s	204	step 15000: train loss 4.3628, val loss 4.4085, lr 5.7689e-04
+19434.0s	205	step 15000: loss 4.5584, time 2024.85ms/step
+19554.3s	206	step 15100: loss 4.5817, time 1202.33ms/step
+19674.8s	207	step 15200: loss 4.5740, time 1205.79ms/step
+19794.9s	208	step 15300: loss 4.4579, time 1200.91ms/step
+19915.2s	209	step 15400: loss 4.3933, time 1203.19ms/step
+20034.8s	210	step 15500: loss 4.4982, time 1196.13ms/step
+20154.8s	211	step 15600: loss 4.4513, time 1199.31ms/step
+20274.8s	212	step 15700: loss 4.3875, time 1200.09ms/step
+20394.8s	213	step 15800: loss 4.5039, time 1200.26ms/step
+20515.3s	214	step 15900: loss 4.4367, time 1204.45ms/step
+20715.2s	215	step 16000: train loss 4.3403, val loss 4.3923, lr 5.7326e-04
+20715.2s	216	saving checkpoint to /kaggle/working/checkpoint_h
+20717.1s	217	step 16000: loss 4.4504, time 2018.45ms/step
+20837.4s	218	step 16100: loss 4.2939, time 1202.96ms/step
+20957.0s	219	step 16200: loss 4.4578, time 1195.46ms/step
+21076.9s	220	step 16300: loss 4.3723, time 1199.09ms/step
+21196.5s	221	step 16400: loss 4.4308, time 1195.96ms/step
+21316.4s	222	step 16500: loss 4.7199, time 1199.79ms/step
+21437.0s	223	step 16600: loss 4.4051, time 1205.53ms/step
+21557.2s	224	step 16700: loss 4.6537, time 1202.04ms/step
+21678.4s	225	step 16800: loss 4.4164, time 1212.21ms/step
+21798.8s	226	step 16900: loss 4.4949, time 1203.56ms/step
+21999.7s	227	step 17000: train loss 4.3250, val loss 4.3736, lr 5.6938e-04
+21999.7s	228	saving checkpoint to /kaggle/working/checkpoint_h
+22001.5s	229	step 17000: loss 4.4971, time 2027.94ms/step
+22122.2s	230	step 17100: loss 4.4972, time 1206.83ms/step
+22242.7s	231	step 17200: loss 4.5013, time 1204.68ms/step
+22363.4s	232	step 17300: loss 4.4231, time 1206.56ms/step
+22483.0s	233	step 17400: loss 4.4027, time 1196.62ms/step
+22603.2s	234	step 17500: loss 4.4889, time 1202.41ms/step
+22723.4s	235	step 17600: loss 4.3425, time 1201.90ms/step
+22843.6s	236	step 17700: loss 4.6142, time 1201.02ms/step
+22964.3s	237	step 17800: loss 4.5092, time 1207.22ms/step
+23085.1s	238	step 17900: loss 4.4358, time 1208.35ms/step
+23284.6s	239	step 18000: train loss 4.3174, val loss 4.3400, lr 5.6526e-04
+23284.6s	240	saving checkpoint to /kaggle/working/checkpoint_h
+23286.5s	241	step 18000: loss 4.3761, time 2014.29ms/step
+23407.5s	242	step 18100: loss 4.4452, time 1210.04ms/step
+23527.3s	243	step 18200: loss 4.4540, time 1197.83ms/step
+23647.1s	244	step 18300: loss 4.4634, time 1197.23ms/step
+23766.6s	245	step 18400: loss 4.3399, time 1196.27ms/step
+23886.8s	246	step 18500: loss 4.4425, time 1201.04ms/step
+24007.3s	247	step 18600: loss 4.4420, time 1205.03ms/step
+24127.3s	248	step 18700: loss 4.5136, time 1199.80ms/step
+24247.8s	249	step 18800: loss 4.4091, time 1205.19ms/step
+24367.6s	250	step 18900: loss 4.3959, time 1198.16ms/step
+24568.8s	251	step 19000: train loss 4.3104, val loss 4.3337, lr 5.6089e-04
+24568.8s	252	saving checkpoint to /kaggle/working/checkpoint_h
+24570.5s	253	step 19000: loss 4.3061, time 2029.79ms/step
+24691.7s	254	step 19100: loss 4.4278, time 1211.21ms/step
+24811.9s	255	step 19200: loss 4.3461, time 1202.33ms/step
+24932.8s	256	step 19300: loss 4.4393, time 1208.65ms/step
+25052.5s	257	step 19400: loss 4.3647, time 1197.11ms/step
+25172.8s	258	step 19500: loss 4.3105, time 1202.84ms/step
+25292.9s	259	step 19600: loss 4.3683, time 1200.84ms/step
+25412.6s	260	step 19700: loss 4.5299, time 1197.52ms/step
+25533.5s	261	step 19800: loss 4.2892, time 1208.46ms/step
+25653.5s	262	step 19900: loss 4.3436, time 1200.78ms/step
+25854.0s	263	step 20000: train loss 4.3051, val loss 4.3357, lr 5.5628e-04
+25855.6s	264	step 20000: loss 4.4097, time 2020.70ms/step
+25976.8s	265	step 20100: loss 4.6349, time 1211.54ms/step
+26097.8s	266	step 20200: loss 4.2535, time 1210.13ms/step
+26217.7s	267	step 20300: loss 4.3124, time 1198.76ms/step
+26337.8s	268	step 20400: loss 4.4717, time 1200.81ms/step
+26457.8s	269	step 20500: loss 4.2807, time 1201.09ms/step
+26578.3s	270	step 20600: loss 4.4798, time 1204.47ms/step
+26698.6s	271	step 20700: loss 4.5104, time 1202.85ms/step
+26818.4s	272	step 20800: loss 4.5152, time 1198.63ms/step
+26938.0s	273	step 20900: loss 4.4628, time 1195.22ms/step
+27138.8s	274	step 21000: train loss 4.2782, val loss 4.3243, lr 5.5145e-04
+27138.8s	275	saving checkpoint to /kaggle/working/checkpoint_h
+27140.6s	276	step 21000: loss 4.3489, time 2026.44ms/step
+27260.7s	277	step 21100: loss 4.2703, time 1201.15ms/step
+27380.2s	278	step 21200: loss 4.3445, time 1194.77ms/step
+27500.2s	279	step 21300: loss 4.4884, time 1200.25ms/step
+27620.4s	280	step 21400: loss 4.4114, time 1201.77ms/step
+27740.6s	281	step 21500: loss 4.2479, time 1201.40ms/step
+27861.4s	282	step 21600: loss 4.4763, time 1208.90ms/step
+27982.0s	283	step 21700: loss 4.4014, time 1205.11ms/step
+28102.7s	284	step 21800: loss 4.4620, time 1207.91ms/step
+28223.0s	285	step 21900: loss 4.4003, time 1203.09ms/step
+28424.2s	286	step 22000: train loss 4.2812, val loss 4.3282, lr 5.4638e-04
+28425.4s	287	step 22000: loss 4.3876, time 2023.16ms/step
+28545.8s	288	step 22100: loss 4.3791, time 1204.45ms/step
+28665.9s	289	step 22200: loss 4.5414, time 1200.42ms/step
+28786.0s	290	step 22300: loss 4.3616, time 1201.45ms/step
+28905.7s	291	step 22400: loss 4.3247, time 1196.68ms/step
+29026.2s	292	step 22500: loss 4.1770, time 1204.74ms/step
+29146.2s	293	step 22600: loss 4.3958, time 1199.92ms/step
+29266.3s	294	step 22700: loss 4.4534, time 1201.86ms/step
+29386.1s	295	step 22800: loss 4.3607, time 1197.88ms/step
+29506.5s	296	step 22900: loss 4.4664, time 1203.89ms/step
+29706.8s	297	step 23000: train loss 4.2714, val loss 4.3178, lr 5.4109e-04
+29706.8s	298	saving checkpoint to /kaggle/working/checkpoint_h
+29708.5s	299	step 23000: loss 4.3417, time 2020.43ms/step
+29828.6s	300	step 23100: loss 4.4535, time 1200.29ms/step
+29948.9s	301	step 23200: loss 4.3227, time 1203.08ms/step
+30069.4s	302	step 23300: loss 4.4050, time 1204.97ms/step
+30189.7s	303	step 23400: loss 4.4143, time 1203.06ms/step
+30310.1s	304	step 23500: loss 4.4393, time 1204.29ms/step
+30429.9s	305	step 23600: loss 4.4823, time 1197.88ms/step
+30549.8s	306	step 23700: loss 4.4239, time 1198.97ms/step
+30670.3s	307	step 23800: loss 4.2197, time 1205.01ms/step
+30791.0s	308	step 23900: loss 4.3755, time 1207.55ms/step
+30992.3s	309	step 24000: train loss 4.2413, val loss 4.3034, lr 5.3559e-04
+30992.3s	310	saving checkpoint to /kaggle/working/checkpoint_h
+30994.0s	311	step 24000: loss 4.4571, time 2030.57ms/step
+31114.2s	312	step 24100: loss 4.4075, time 1201.04ms/step
+31234.3s	313	step 24200: loss 4.3381, time 1201.24ms/step
+31354.5s	314	step 24300: loss 4.3975, time 1201.77ms/step
+31474.8s	315	step 24400: loss 4.3639, time 1202.66ms/step
+31595.1s	316	step 24500: loss 4.3626, time 1202.52ms/step
+31715.2s	317	step 24600: loss 4.3499, time 1202.02ms/step
+31834.9s	318	step 24700: loss 4.3568, time 1196.91ms/step
+31955.3s	319	step 24800: loss 4.4018, time 1203.32ms/step
+32076.4s	320	step 24900: loss 4.5805, time 1210.97ms/step
+32277.5s	321	step 25000: train loss 4.2525, val loss 4.2969, lr 5.2988e-04
+32277.5s	322	saving checkpoint to /kaggle/working/checkpoint_h
+32279.3s	323	step 25000: loss 4.4595, time 2029.89ms/step
+32400.3s	324	step 25100: loss 4.2908, time 1209.82ms/step
+32520.7s	325	step 25200: loss 4.3470, time 1203.62ms/step
+32641.8s	326	step 25300: loss 4.3471, time 1210.76ms/step
+32762.4s	327	step 25400: loss 4.4052, time 1206.86ms/step
+32883.1s	328	step 25500: loss 4.3047, time 1207.03ms/step
+33003.3s	329	step 25600: loss 4.4162, time 1202.07ms/step
+33123.3s	330	step 25700: loss 4.2664, time 1199.90ms/step
+33243.6s	331	step 25800: loss 4.2761, time 1202.21ms/step
+33363.9s	332	step 25900: loss 4.3788, time 1203.51ms/step
+33563.8s	333	step 26000: train loss 4.2598, val loss 4.3003, lr 5.2395e-04
+33565.0s	334	step 26000: loss 4.2939, time 2010.95ms/step
+33684.7s	335	step 26100: loss 4.3476, time 1196.39ms/step
+33805.3s	336	step 26200: loss 4.2788, time 1206.71ms/step
+33925.3s	337	step 26300: loss 4.3507, time 1199.11ms/step
+34045.7s	338	step 26400: loss 4.2435, time 1204.26ms/step
+34165.5s	339	step 26500: loss 4.2922, time 1198.04ms/step
+34286.4s	340	step 26600: loss 4.3122, time 1209.45ms/step
+34406.1s	341	step 26700: loss 4.3064, time 1196.39ms/step
+34526.3s	342	step 26800: loss 4.3208, time 1202.49ms/step
+34646.4s	343	step 26900: loss 4.5425, time 1201.43ms/step
+34847.4s	344	step 27000: train loss 4.2179, val loss 4.2762, lr 5.1783e-04
+34847.4s	345	saving checkpoint to /kaggle/working/checkpoint_h
+34849.2s	346	step 27000: loss 4.2687, time 2028.00ms/step
+34969.6s	347	step 27100: loss 4.2243, time 1204.02ms/step
+35089.3s	348	step 27200: loss 4.0365, time 1196.54ms/step
+35209.2s	349	step 27300: loss 4.3569, time 1199.01ms/step
+35329.3s	350	step 27400: loss 4.4069, time 1201.36ms/step
+35449.3s	351	step 27500: loss 4.3958, time 1198.92ms/step
+35569.2s	352	step 27600: loss 4.2529, time 1199.64ms/step
+35690.0s	353	step 27700: loss 4.4073, time 1208.12ms/step
+35810.1s	354	step 27800: loss 4.3560, time 1201.23ms/step
+35930.5s	355	step 27900: loss 4.0946, time 1203.86ms/step
+36130.1s	356	step 28000: train loss 4.2186, val loss 4.2621, lr 5.1152e-04
+36130.2s	357	saving checkpoint to /kaggle/working/checkpoint_h
+36132.0s	358	step 28000: loss 4.2740, time 2014.70ms/step
+36252.4s	359	step 28100: loss 4.3337, time 1204.11ms/step
+36372.1s	360	step 28200: loss 4.2677, time 1197.26ms/step
+36493.1s	361	step 28300: loss 4.5878, time 1210.05ms/step
+36614.5s	362	step 28400: loss 4.3540, time 1213.51ms/step
+36735.3s	363	step 28500: loss 4.2394, time 1208.78ms/step
+36855.7s	364	step 28600: loss 4.3809, time 1202.60ms/step
+36977.0s	365	step 28700: loss 4.2725, time 1213.78ms/step
+37098.0s	366	step 28800: loss 4.3751, time 1209.76ms/step
+37217.9s	367	step 28900: loss 4.3748, time 1199.39ms/step
+37419.5s	368	step 29000: train loss 4.2367, val loss 4.2747, lr 5.0502e-04
+37420.7s	369	step 29000: loss 4.5183, time 2027.87ms/step
+37541.8s	370	step 29100: loss 4.3037, time 1211.03ms/step
+37661.9s	371	step 29200: loss 4.3504, time 1201.20ms/step
+37781.9s	372	step 29300: loss 4.3431, time 1199.83ms/step
+37902.6s	373	step 29400: loss 4.3875, time 1206.56ms/step
+38023.8s	374	step 29500: loss 4.2515, time 1211.72ms/step
+38144.9s	375	step 29600: loss 4.5102, time 1211.64ms/step
+38265.4s	376	step 29700: loss 4.3129, time 1204.79ms/step
+38386.2s	377	step 29800: loss 4.3603, time 1208.62ms/step
+38506.1s	378	step 29900: loss 4.3812, time 1199.02ms/step
+38706.3s	379	step 30000: train loss 4.2196, val loss 4.2563, lr 4.9834e-04
+38706.3s	380	saving checkpoint to /kaggle/working/checkpoint_h
+38708.4s	381	step 30000: loss 4.3062, time 2023.31ms/step
+38828.7s	382	step 30100: loss 4.4729, time 1202.37ms/step
+38948.9s	383	step 30200: loss 4.4666, time 1202.41ms/step
+39069.3s	384	step 30300: loss 4.3076, time 1203.00ms/step
+39188.8s	385	step 30400: loss 4.4454, time 1195.40ms/step
+39308.5s	386	step 30500: loss 4.4730, time 1196.75ms/step
+39428.4s	387	step 30600: loss 4.3020, time 1199.38ms/step
+39549.3s	388	step 30700: loss 4.4106, time 1209.16ms/step
+39670.4s	389	step 30800: loss 4.3847, time 1210.62ms/step
+39791.3s	390	step 30900: loss 4.3812, time 1209.50ms/step
+39993.1s	391	step 31000: train loss 4.1975, val loss 4.2559, lr 4.9149e-04
+39993.1s	392	saving checkpoint to /kaggle/working/checkpoint_h
+39995.0s	393	step 31000: loss 4.3645, time 2036.91ms/step
+40116.1s	394	step 31100: loss 4.2637, time 1210.46ms/step
+40237.4s	395	step 31200: loss 4.3213, time 1212.86ms/step
+40358.6s	396	step 31300: loss 4.2477, time 1212.03ms/step
+40479.7s	397	step 31400: loss 4.3748, time 1211.39ms/step
+40600.9s	398	step 31500: loss 4.4170, time 1211.38ms/step
+40722.0s	399	step 31600: loss 4.5388, time 1211.19ms/step
+40842.9s	400	step 31700: loss 4.3452, time 1209.65ms/step
+40963.8s	401	step 31800: loss 4.2036, time 1209.26ms/step
+41084.9s	402	step 31900: loss 4.3913, time 1210.34ms/step
+41285.5s	403	step 32000: train loss 4.2133, val loss 4.2365, lr 4.8447e-04
+41285.5s	404	saving checkpoint to /kaggle/working/checkpoint_h
+41287.2s	405	step 32000: loss 4.3651, time 2023.99ms/step
+41407.8s	406	step 32100: loss 4.3025, time 1204.85ms/step
+41529.0s	407	step 32200: loss 4.4018, time 1212.26ms/step
+41650.3s	408	step 32300: loss 4.3377, time 1212.90ms/step
+41770.6s	409	step 32400: loss 4.4830, time 1203.67ms/step
+41890.4s	410	step 32500: loss 4.3007, time 1198.13ms/step
+42010.2s	411	step 32600: loss 4.2316, time 1197.85ms/step
+42130.3s	412	step 32700: loss 4.3401, time 1200.10ms/step
+42250.3s	413	step 32800: loss 4.3206, time 1200.11ms/step
+42370.2s	414	step 32900: loss 4.3178, time 1199.09ms/step
+42569.9s	415	step 33000: train loss 4.2075, val loss 4.2247, lr 4.7729e-04
+42569.9s	416	saving checkpoint to /kaggle/working/checkpoint_h
+42571.7s	417	step 33000: loss 4.5264, time 2015.90ms/step
+42692.6s	418	step 33100: loss 4.1936, time 1208.86ms/step
+42812.8s	419	step 33200: loss 4.1787, time 1201.73ms/step
+42932.6s	420	step 33300: loss 4.3445, time 1197.77ms/step
+43052.3s	421	step 33400: loss 4.2714, time 1196.47ms/step
+43172.5s	422	step 33500: loss 4.2050, time 1202.93ms/step

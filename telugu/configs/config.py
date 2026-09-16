@@ -10,3 +10,4 @@ class ModelConfig:
     max_seq_len: int = 1024
     dropout: float = 0.1
     tie_weights: bool = True
+    use_pos_emb: bool = True  # bonus ablation: set False to remove positional embeddings entirely

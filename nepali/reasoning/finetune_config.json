@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "max_seq_len": 128,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "warmup_ratio": 0.2,
+  "weight_decay": 0.03,
+  "grad_clip": 1.0,
+  "epochs": 12,
+  "log_every": 50,
+  "eval_every_epoch": true,
+  "use_amp": true,
+  "slice_eval_max_examples": 300,
+  "use_template_rebalancing": true,
+  "easy_templates": ["transitive", "transitive_4hop"],
+  "hard_templates": ["pairwise", "threeway"],
+  "curriculum_easy_weight_start": 3.0,
+  "curriculum_easy_weight_end": 1.0,
+  "curriculum_hard_weight_start": 1.0,
+  "curriculum_hard_weight_end": 3.0
+}

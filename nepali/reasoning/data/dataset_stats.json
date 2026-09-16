@@ -1,0 +1,107 @@
+{
+  "language": "nepali",
+  "train_names": [
+    "राम",
+    "सीता",
+    "हरि",
+    "गीता",
+    "कृष्ण",
+    "सुनिता",
+    "विजय",
+    "माया",
+    "गोपाल",
+    "रमेश",
+    "सरिता",
+    "विनोद",
+    "अनिता",
+    "दिपक",
+    "कमला",
+    "सुरेश",
+    "पूजा",
+    "विकास",
+    "सुजाता",
+    "प्रकाश",
+    "बिना",
+    "संगीता",
+    "राजु",
+    "ललिता"
+  ],
+  "test_names": [
+    "शोभा",
+    "नारायण",
+    "इन्दिरा",
+    "देवी",
+    "मोहन",
+    "केशव"
+  ],
+  "attributes": [
+    "age",
+    "height",
+    "weight",
+    "price"
+  ],
+  "counts": {
+    "train": 4000,
+    "val": 500,
+    "test": 500
+  },
+  "type_distribution": {
+    "train": {
+      "pair_who": 829,
+      "pair_relation": 829,
+      "threeway_max": 386,
+      "hop4_min": 262,
+      "threeway_min": 432,
+      "hop4_max": 272,
+      "chain_max": 249,
+      "chain_direct": 235,
+      "chain_min": 257,
+      "hop4_direct": 249
+    },
+    "val": {
+      "pair_who": 97,
+      "pair_relation": 100,
+      "threeway_max": 50,
+      "chain_max": 38,
+      "hop4_direct": 25,
+      "chain_direct": 39,
+      "hop4_min": 42,
+      "chain_min": 40,
+      "hop4_max": 29,
+      "threeway_min": 40
+    },
+    "test": {
+      "hop4_direct": 32,
+      "pair_relation": 101,
+      "threeway_max": 37,
+      "chain_min": 37,
+      "hop4_max": 32,
+      "chain_max": 43,
+      "pair_who": 107,
+      "hop4_min": 35,
+      "chain_direct": 35,
+      "threeway_min": 41
+    }
+  },
+  "category_distribution": {
+    "train": {
+      "pairwise": 1658,
+      "threeway": 818,
+      "transitive_4hop": 783,
+      "transitive": 741
+    },
+    "val": {
+      "pairwise": 197,
+      "threeway": 90,
+      "transitive": 117,
+      "transitive_4hop": 96
+    },
+    "test": {
+      "transitive_4hop": 99,
+      "pairwise": 208,
+      "threeway": 78,
+      "transitive": 115
+    }
+  },
+  "leakage_control": "train/val use TRAIN_NAMES only; test uses a disjoint TEST_NAMES set never seen during finetuning."
+}

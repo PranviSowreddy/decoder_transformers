@@ -1,0 +1,88 @@
+{
+  "pretrained_accuracy": 0.0,
+  "finetuned_accuracy": 0.302,
+  "pretrained_by_type": {
+    "hop4_direct": {
+      "correct": 0,
+      "total": 32
+    },
+    "pair_relation": {
+      "correct": 0,
+      "total": 101
+    },
+    "threeway_max": {
+      "correct": 0,
+      "total": 37
+    },
+    "chain_min": {
+      "correct": 0,
+      "total": 37
+    },
+    "hop4_max": {
+      "correct": 0,
+      "total": 32
+    },
+    "chain_max": {
+      "correct": 0,
+      "total": 43
+    },
+    "pair_who": {
+      "correct": 0,
+      "total": 107
+    },
+    "hop4_min": {
+      "correct": 0,
+      "total": 35
+    },
+    "chain_direct": {
+      "correct": 0,
+      "total": 35
+    },
+    "threeway_min": {
+      "correct": 0,
+      "total": 41
+    }
+  },
+  "finetuned_by_type": {
+    "hop4_direct": {
+      "correct": 32,
+      "total": 32
+    },
+    "pair_relation": {
+      "correct": 41,
+      "total": 101
+    },
+    "threeway_max": {
+      "correct": 0,
+      "total": 37
+    },
+    "chain_min": {
+      "correct": 32,
+      "total": 37
+    },
+    "hop4_max": {
+      "correct": 0,
+      "total": 32
+    },
+    "chain_max": {
+      "correct": 0,
+      "total": 43
+    },
+    "pair_who": {
+      "correct": 0,
+      "total": 107
+    },
+    "hop4_min": {
+      "correct": 30,
+      "total": 35
+    },
+    "chain_direct": {
+      "correct": 16,
+      "total": 35
+    },
+    "threeway_min": {
+      "correct": 0,
+      "total": 41
+    }
+  }
+}

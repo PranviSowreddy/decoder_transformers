@@ -6,6 +6,7 @@ import argparse
 import numpy as np
 import torch
 import torch.optim as optim
+from tqdm import tqdm
 
 import sys; import os; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from configs.config import ModelConfig
 from model.model import TransformerLM
@@ -126,7 +127,13 @@ def main():
 
     print("Starting training...")
     t0 = time.time()
-    
+
+    # tqdm renders the live bar to stderr and leaves stdout free, so the
+    # periodic step/eval logs below (still printed via tqdm.write, which
+    # defaults to stdout) keep flowing into `| tee logs.txt` unchanged while
+    # the bar itself stays visible and in place in the notebook/terminal.
+    pbar = tqdm(total=args.max_iters, initial=iter_num, desc="Training", unit="step", dynamic_ncols=True)
+
     while iter_num <= args.max_iters:
         # Determine learning rate
         lr = get_lr(iter_num, args.learning_rate, args.warmup_iters, args.lr_decay_iters, args.min_lr)
@@ -136,8 +143,8 @@ def main():
         # Evaluate and save
         if iter_num % args.eval_interval == 0 or iter_num == args.max_iters:
             losses = estimate_loss(model, train_data, val_data, args.batch_size, config.max_seq_len, device, args.eval_iters)
-            print(f"step {iter_num}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}, lr {lr:.4e}")
-            
+            tqdm.write(f"step {iter_num}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}, lr {lr:.4e}")
+
             # Save checkpoint
             if losses['val'] < best_val_loss:
                 best_val_loss = losses['val']
@@ -149,9 +156,9 @@ def main():
                     'best_val_loss': best_val_loss,
                     'config': config_dict,
                 }
-                print(f"saving checkpoint to {args.out_dir}")
+                tqdm.write(f"saving checkpoint to {args.out_dir}")
                 torch.save(checkpoint, os.path.join(args.out_dir, 'ckpt_best.pt'))
-        
+
         if iter_num > 0 and iter_num % args.save_interval == 0:
             checkpoint = {
                 'model': model.state_dict(),
@@ -165,9 +172,9 @@ def main():
 
         # Training step
         X, Y = get_batch(train_data, args.batch_size, config.max_seq_len, device)
-        
+
         logits, loss = model(X, Y)
-        
+
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
@@ -179,9 +186,13 @@ def main():
             dt = t1 - t0
             t0 = t1
             if iter_num > 0:
-                print(f"step {iter_num}: loss {loss.item():.4f}, time {dt*1000/100:.2f}ms/step")
+                tqdm.write(f"step {iter_num}: loss {loss.item():.4f}, time {dt*1000/100:.2f}ms/step")
 
+        pbar.set_postfix(loss=f"{loss.item():.4f}", lr=f"{lr:.2e}")
+        pbar.update(1)
         iter_num += 1
+
+    pbar.close()
 
 if __name__ == '__main__':
     main()

@@ -138,18 +138,27 @@ We evaluated the model on its held-out test set.
 
 | Metric | Model L (Nepali) |
 | :--- | :--- |
-| **Test Loss** | 3.75 |
-| **Perplexity (PPL)** | 42.91 |
-| **Bits-Per-Byte (BPB)** | 0.566 |
-| **BLEU-4** | 5.72 |
-| **chrF** | 16.22 |
-| **ROUGE-L** | 6.86 |
-| **Distinct-1 (Temp 1.0)** | 0.893 |
-| **Distinct-2 (Temp 1.0)** | 0.986 |
-| **Repetition Rate** | 0.013 |
+| **Test Loss** | 3.76 |
+| **Perplexity (PPL)** | 42.92 |
+| **Bits-Per-Byte (BPB)** | 0.567 |
+| **Distinct-1 (Temp 1.0)** | 0.851 |
+| **Distinct-2 (Temp 1.0)** | 0.958 |
+| **Repetition Rate (Temp 1.0)** | 0.042 |
+
+**Reference-based metrics across decoding settings (`eval/evaluate.py`, 100 held-out
+32-token prefix/continuation pairs per setting):**
+
+| Decoding | BLEU-4 | chrF | ROUGE-L | Generation time (100 samples) |
+| :--- | :---: | :---: | :---: | :---: |
+| Greedy | 5.72 | 16.22 | 6.86 | 33.1s |
+| Temperature 0.5 | 6.12 | 16.11 | 6.44 | 57.7s |
+| Temperature 1.0 | 5.07 | 15.65 | 3.86 | 51.1s |
+| Temperature 1.5 | 0.66 | 13.96 | 1.40 | 58.4s |
+
+(Total: 200.3s / ~3.3 min for all four settings, measured on an Apple Silicon MPS device.)
 
 **Why Reference-Based Metrics are Uninformative for Open-Ended Generation:**
-The BLEU, chrF, and ROUGE-L scores are extremely low. This is entirely expected and highlights why these metrics are not informative for open-ended causal language modeling. These metrics rely on exact n-gram matching against a single reference continuation. In open-ended generation, there are practically infinite valid ways to continue a sentence. A model might generate a grammatically perfect and highly coherent sentence that simply diverges semantically from the specific reference text, scoring near 0 (as seen with ROUGE-L). chrF scores slightly higher (~16) only because it matches character n-grams, rewarding the model for generating words with correct morphological suffixes even if the specific words don't match.
+The BLEU, chrF, and ROUGE-L scores are low across every decoding setting. This is entirely expected and highlights why these metrics are not informative for open-ended causal language modeling. These metrics rely on exact n-gram matching against a single reference continuation. In open-ended generation, there are practically infinite valid ways to continue a sentence. A model might generate a grammatically perfect and highly coherent sentence that simply diverges semantically from the specific reference text. Unlike Model H, all three metrics for Model L *decrease monotonically* as temperature rises (BLEU-4 5.72 → 0.66, chrF 16.22 → 13.96, ROUGE-L 6.86 → 1.40) rather than chrF holding up or improving — consistent with the Phase 2 finding that Model L's noisier training corpus produced a less confident, more easily-derailed model: greedy/low-temperature decoding still leans on memorized high-frequency continuations (scoring reasonably on all three metrics), but added randomness pushes it off those memorized patterns faster than it does for Model H.
 
 ### 4.3 Attention Visualization & Analysis (Deliverable 7)
 

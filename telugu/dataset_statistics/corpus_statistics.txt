@@ -1,0 +1,23 @@
+
+================ FINAL CORPUS STATISTICS ================
+Size:
+- Total Tokens: 500,000,493
+- Total Documents: 1,889,214
+
+Sources:
+- Manual Tokens: 100,000,027 (from 881,654 docs)
+- Online Tokens: 400,000,466 (from 1,007,560 docs)
+
+Cleaning Steps (Deduplication & Filtering):
+- Manual Exact Duplicates removed: 288
+- Manual Near Duplicates removed:  5,541
+- Online Exact Duplicates removed: 174,585
+- Online Near Duplicates removed:  1,368
+- Online Lang Filtered:            1,209
+- Online Heuristic Filtered:       56
+- Online Perplexity Filtered:      0
+
+Manual Fraction:
+- 20.00% (Online: 80.00%)
+=========================================================
+Final combined corpus saved to: ../../data/final_corpus.jsonl
