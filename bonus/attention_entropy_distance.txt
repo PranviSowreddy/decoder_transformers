@@ -1,0 +1,65 @@
+Sequence length: 5
+Saved heatmap to /tmp/bonus_attn_check/attention_layer_0.png
+Saved heatmap to /tmp/bonus_attn_check/attention_layer_5.png
+
+--- Attention Analysis ---
+
+Layer 0:
+  Head 0 -> Entropy: 0.943 | Mean Distance: 1.009
+  Head 1 -> Entropy: 0.953 | Mean Distance: 1.026
+  Head 2 -> Entropy: 0.851 | Mean Distance: 0.740
+  Head 3 -> Entropy: 0.952 | Mean Distance: 1.033
+  Head 4 -> Entropy: 0.490 | Mean Distance: 0.291
+  Head 5 -> Entropy: 0.887 | Mean Distance: 0.777
+  Head 6 -> Entropy: 0.951 | Mean Distance: 1.006
+  Head 7 -> Entropy: 0.463 | Mean Distance: 0.286
+
+Layer 1:
+  Head 0 -> Entropy: 0.926 | Mean Distance: 1.159
+  Head 1 -> Entropy: 0.854 | Mean Distance: 0.693
+  Head 2 -> Entropy: 0.658 | Mean Distance: 1.270
+  Head 3 -> Entropy: 0.834 | Mean Distance: 0.879
+  Head 4 -> Entropy: 0.787 | Mean Distance: 0.659
+  Head 5 -> Entropy: 0.619 | Mean Distance: 1.188
+  Head 6 -> Entropy: 0.694 | Mean Distance: 0.711
+  Head 7 -> Entropy: 0.778 | Mean Distance: 0.954
+
+Layer 2:
+  Head 0 -> Entropy: 0.809 | Mean Distance: 1.384
+  Head 1 -> Entropy: 0.897 | Mean Distance: 1.302
+  Head 2 -> Entropy: 0.886 | Mean Distance: 1.088
+  Head 3 -> Entropy: 0.877 | Mean Distance: 1.171
+  Head 4 -> Entropy: 0.844 | Mean Distance: 1.311
+  Head 5 -> Entropy: 0.945 | Mean Distance: 1.137
+  Head 6 -> Entropy: 0.932 | Mean Distance: 0.927
+  Head 7 -> Entropy: 0.579 | Mean Distance: 1.394
+
+Layer 3:
+  Head 0 -> Entropy: 0.719 | Mean Distance: 1.108
+  Head 1 -> Entropy: 0.741 | Mean Distance: 1.398
+  Head 2 -> Entropy: 0.800 | Mean Distance: 0.770
+  Head 3 -> Entropy: 0.688 | Mean Distance: 0.896
+  Head 4 -> Entropy: 0.282 | Mean Distance: 1.877
+  Head 5 -> Entropy: 0.804 | Mean Distance: 1.384
+  Head 6 -> Entropy: 0.771 | Mean Distance: 1.442
+  Head 7 -> Entropy: 0.810 | Mean Distance: 1.379
+
+Layer 4:
+  Head 0 -> Entropy: 0.752 | Mean Distance: 1.429
+  Head 1 -> Entropy: 0.191 | Mean Distance: 0.797
+  Head 2 -> Entropy: 0.638 | Mean Distance: 1.450
+  Head 3 -> Entropy: 0.581 | Mean Distance: 1.691
+  Head 4 -> Entropy: 0.612 | Mean Distance: 1.495
+  Head 5 -> Entropy: 0.716 | Mean Distance: 1.224
+  Head 6 -> Entropy: 0.726 | Mean Distance: 0.858
+  Head 7 -> Entropy: 0.467 | Mean Distance: 1.377
+
+Layer 5:
+  Head 0 -> Entropy: 0.567 | Mean Distance: 1.062
+  Head 1 -> Entropy: 0.315 | Mean Distance: 1.819
+  Head 2 -> Entropy: 0.643 | Mean Distance: 1.462
+  Head 3 -> Entropy: 0.258 | Mean Distance: 1.857
+  Head 4 -> Entropy: 0.376 | Mean Distance: 1.748
+  Head 5 -> Entropy: 0.579 | Mean Distance: 1.513
+  Head 6 -> Entropy: 0.260 | Mean Distance: 1.889
+  Head 7 -> Entropy: 0.494 | Mean Distance: 1.728

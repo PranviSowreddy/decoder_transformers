@@ -7,6 +7,7 @@ This repository contains the complete implementation (Dataset Construction, Toke
 - [Model L (Nepali) Pretrained Checkpoint (Phase 2, `ckpt_best.pt`)](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgB8fT_Xdhe8Q5bIPJCLicvoAaOFa41uM3bwZXI2fsw5vK4?e=VMZraC)
 - [Model H (Telugu) Finetuned Reasoning Checkpoint (Phase 3, `ckpt_finetuned_best.pt`)](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQDu3STolNjQR5q_oC4eBNNQAS8YFT8Zrx07Wovoe_NMatw?e=lCrQ8Z)
 - [Model L (Nepali) Finetuned Reasoning Checkpoint (Phase 3, curriculum protocol, `ckpt_finetuned_best.pt`)](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQBObV6dts4zQZ21a3Ns75wZAWEegbjroGKTMWagcE0oJcU?e=PcuQ0i)
+- [Bonus: No-Positional-Embeddings Ablation Checkpoint (Model H, `ckpt_best.pt`)](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQDA2qVxeimLSaqvK7SCATb2AS8FhGZGNeg-eO5qZYxTjXA?e=dE3IA1)
 - [Datasets and Corpora (root folder, all artifacts)](https://iiithydstudents-my.sharepoint.com/:f:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IgDxTZNTMWXZSpXy2WLPoTTiAcs8XLu_SHt149CgrGO0pIA?e=S4vhHQ)
 
 👉 **[Read the consolidated Final Report (answers the 4 required Phase 3 questions)](report/final_report.md)**
@@ -154,3 +155,24 @@ python3 compare_finetune_attention.py --tag reasoning_curriculum
 Model L was also run once with Model H's simpler constant-LR protocol (`--epochs 15 --batch_size 32
 --learning_rate 8e-5`, same CLI as Telugu above) as a controlled-comparison baseline — see
 `nepali/reports/phase3_report.md` §3.3 and `nepali/reasoning/logs_baseline.txt`.
+
+## Bonus: No-Positional-Embeddings Ablation (Model H / Telugu)
+
+`model/model.py` supports a `use_pos_emb: false` config flag that removes positional embeddings
+entirely (24.02M params vs. the standard 24.55M) while reusing every other component unchanged.
+Trained on Kaggle for the same 33,500 steps as the standard Model H run, then evaluated with the
+full Phase 2 suite (PPL/BPB, BLEU/chrF/ROUGE-L across greedy + 3 temperatures, diversity, attention
+heatmaps/entropy/distance):
+
+| Metric | Standard Model H | No-pos-emb ablation |
+| :--- | :---: | :---: |
+| Test Loss / PPL / BPB | 4.24 / 69.48 / 0.546 | 4.42 / 82.93 / 0.569 |
+| Greedy BLEU-4 | 1.74 | 0.51 |
+| Mean attention distance, deepest layer | up to ~7-9 (long-range heads) | **≤1.9 in every head** |
+
+Removing positional embeddings measurably hurts every intrinsic metric and collapses attention into
+purely local (≤2-token) patterns at *every* layer, including the deepest one — the model loses the
+long-range, content-based retrieval the standard model's deep layers rely on. Full write-up, logs,
+and heatmaps: [`telugu/ablation_no_pos/report.md`](telugu/ablation_no_pos/report.md).
+
+**Drive link:** [No-positional-embeddings ablation checkpoint (Model H, `ckpt_best.pt`, 33,000 steps)](https://iiithydstudents-my.sharepoint.com/:u:/g/personal/sowreddy_pranavi_students_iiit_ac_in/IQDA2qVxeimLSaqvK7SCATb2AS8FhGZGNeg-eO5qZYxTjXA?e=dE3IA1)

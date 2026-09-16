@@ -86,8 +86,8 @@ perplexity/BPB/loss all get measurably worse and low-temperature generation dege
 repetitive loops more readily.
 
 ## Files in this directory
-- `ckpt_best.pt` — the trained ablated checkpoint (33,500 steps; upload to Drive and link in the
-  top-level README alongside the other checkpoints)
+- `ckpt_best.pt` — the trained ablated checkpoint (33,500 steps; Drive link in the top-level
+  README's Google Drive Links section)
 - `logs_h_no_pos.txt` — full training log (Kaggle)
 - `eval_h_no_pos.txt` — original Kaggle-run evaluate.py output (greedy only, older evaluate.py
   version); superseded by the temperature-sweep numbers in this report, regenerated locally against
